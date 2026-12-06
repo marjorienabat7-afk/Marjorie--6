@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marjorie Nabat - DHT11 Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <h1>🌷 Web ni Marjorie Nabat</h1>
+    <p>Temperature &amp; Humidity Monitoring</p>
+  </header>
+
+  <div id="firebaseStatus" class="status">
+    Firebase Status: Connecting...
+  </div>
+
+  <section class="current-section">
+
+    <div class="sensor-card temperature-card">
+      <h2>🌡️ Temperature</h2>
+      <div id="currentTemperature" class="sensor-value">-- °C</div>
+    </div>
+
+    <div class="sensor-card humidity-card">
+      <h2>💧 Humidity</h2>
+      <div id="currentHumidity" class="sensor-value">-- %</div>
+    </div>
+
+  </section>
+
+  <section class="relay-section">
+
+    <article class="relay-card">
+      <div>
+        <h2>💡 Relay 1</h2>
+        <p id="relay1Status" class="relay-state">Loading status...</p>
+      </div>
+
+      <button id="relay1Button" class="relay-button" disabled>
+        Loading...
+      </button>
+    </article>
+
+    <article class="relay-card">
+      <div>
+        <h2>🔌 Relay 2</h2>
+        <p id="relay2Status" class="relay-state">Loading status...</p>
+      </div>
+
+      <button id="relay2Button" class="relay-button" disabled>
+        Loading...
+      </button>
+    </article>
+
+  </section>
+
+  <section class="card">
+
+    <div class="section-header">
+      <h2>📊 Sensor Graph</h2>
+
+      <select id="graphDate">
+        <option value="">Select Date</option>
+      </select>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="sensorChart"></canvas>
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <div class="history-header">
+      <h2>📋 Sensor History</h2>
+
+      <button id="toggleHistory" class="purple-button">
+        Show History
+      </button>
+    </div>
+
+    <div id="historyContent" class="hidden">
+
+      <div class="history-controls">
+
+        <label for="historyDate">Select Date:</label>
+
+        <select id="historyDate">
+          <option value="">Select Date</option>
+        </select>
+
+        <span id="recordCount">0 records</span>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Temperature</th>
+              <th>Humidity</th>
+            </tr>
+          </thead>
+
+          <tbody id="historyTableBody"></tbody>
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card wifi-section">
+
+    <h2>📶 Wi-Fi Manager</h2>
+
+    <p>
+      To change the ESP32 Wi-Fi connection, connect to the open Wi-Fi
+      network <strong>Marjorie_Setup</strong>, then open
+      <strong>http://192.168.4.1</strong>.
+    </p>
+
+    <a href="/wifi" class="purple-button">
+      Open ESP32 Wi-Fi Setup
+    </a>
+
+  </section>
+
+  <footer>
+    <p>🌷 Marjorie Nabat — DHT11 Monitoring System</p>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
